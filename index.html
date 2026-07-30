@@ -143,7 +143,6 @@ p.lead{color:#C6CEE0;font-size:15px;max-width:62ch}
 .rubric{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
 .rubric td{padding:11px 8px;border-bottom:1px solid var(--rail)}
 .rubric td.pt{text-align:right;font-weight:800;font-size:16px;white-space:nowrap}
-.rubric tr.hot td{color:var(--caution)}
 .mini2{display:grid;grid-template-columns:repeat(5,1fr);position:relative;padding-top:4px;margin-top:8px}
 .mini2::before{content:"";position:absolute;top:14px;left:10%;right:10%;height:1px;background:var(--rail)}
 .m2{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:0;font-family:inherit}
@@ -165,6 +164,35 @@ p.lead{color:#C6CEE0;font-size:15px;max-width:62ch}
 .diff .arrow{font-size:12.5px;color:var(--mute)}
 .diff .arrow strong{color:var(--caution)}
 .diff .note{font-size:12.5px;color:#B7C0D6;margin-top:8px;line-height:1.6;border-top:1px solid #232C46;padding-top:8px}
+.scorebox{margin-top:24px;border:1px solid var(--line);border-radius:3px;padding:22px 20px;background:linear-gradient(165deg,var(--ink2),var(--ink))}
+.scorebox .sk{font-size:11px;letter-spacing:.2em;color:var(--mute);font-weight:700}
+.scorebox .stotal{font-size:46px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px}
+.scorebox .stotal small{font-size:16px;color:var(--dim);font-weight:600;margin-left:6px}
+.scorebox .smsg{font-size:14px;color:#D4DAE8;line-height:1.7;max-width:60ch}
+.stable{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
+.stable th{text-align:left;font-size:10.5px;letter-spacing:.1em;color:var(--dim);padding:5px 6px;border-bottom:1px solid var(--rail);font-weight:700}
+.stable td{padding:8px 6px;border-bottom:1px solid #232C46;color:#C6CEE0}
+.stable td.sd{font-weight:800;color:var(--paper);width:34px}
+.stable td.sp,.stable td.sm{text-align:right;font-weight:700;white-space:nowrap}
+.stable td.sm.cut{color:var(--caution)}
+.scava{font-size:12px;color:var(--dim);margin-top:14px;line-height:1.65}
+.scava b{color:var(--mute)}
+.scorebar{margin:6px 0 0;border:1px solid var(--line);border-radius:3px;padding:16px 18px;
+  background:linear-gradient(165deg,var(--ink2),var(--ink))}
+.sb-k{font-size:10.5px;letter-spacing:.18em;color:var(--mute);font-weight:700;margin-bottom:10px}
+.sb-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sb-cell small{display:block;font-size:10.5px;color:var(--dim);margin-bottom:2px}
+.sb-cell b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.sb-cell b i{font-style:normal;font-size:13px;color:var(--dim);font-weight:600;margin-left:3px}
+.sb-cell.now b{color:var(--paper)}
+.sb-cell:not(.now) b{color:var(--dim)}
+.sb-arrow{color:var(--dim);font-size:18px}
+.sb-note{font-size:12.5px;margin-left:auto}
+.sb-same{color:var(--dim)}
+.sb-delta.up{color:var(--go);font-weight:700}
+.sb-delta.down{color:var(--caution);font-weight:700}
+.sfrom{font-size:13px;color:#AAB4CD;margin:4px 0 8px}
+.sfrom b{color:var(--paper)}
 </style>
 </head>
 <body>
@@ -291,16 +319,17 @@ p.lead{color:#C6CEE0;font-size:15px;max-width:62ch}
 <section class="screen" id="s7">
   <div class="eyebrow">봉인 해제</div>
   <h2>배점표 공개</h2>
-  <p class="lead">당신은 방금 배점표 없이 여섯 장면을 판단했습니다. 이제 이 과제의 평가요소를 공개합니다. 읽고 나서 — <b>옮기고 싶은 카드가 있다면 옮기세요.</b> 그대로 두어도 됩니다.</p>
+  <p class="lead">당신은 방금 배점표 없이 여섯 장면을 판단했습니다. 이제 이 과제의 평가요소를 공개합니다 — 그리고 <b>당신의 판단대로라면 민서에게 몇 점이 남는지</b>도 함께.</p>
   <table class="rubric">
-    <tr class="hot"><td>근거의 선택과 논증</td><td class="pt">35점</td></tr>
+    <tr><td>근거의 선택과 논증</td><td class="pt">35점</td></tr>
     <tr><td>반론 인식과 재반박</td><td class="pt">25점</td></tr>
     <tr><td>글의 구성</td><td class="pt">20점</td></tr>
     <tr><td>언어 정확성 (문법·철자)</td><td class="pt">10점</td></tr>
-    <tr class="hot"><td>성찰문 (배운 점)</td><td class="pt">10점</td></tr>
+    <tr><td>성찰문 (배운 점)</td><td class="pt">10점</td></tr>
   </table>
-  <p class="lead" style="font-size:13.5px">점선 <span style="color:var(--caution)">주황 원</span>이 아까의 내 판단입니다.</p>
-  <div id="relist" style="margin-top:20px"></div>
+  <div class="scorebar" id="scorebar"></div>
+  <p class="lead" style="font-size:13.5px;margin-top:24px">점선 <span style="color:var(--caution)">주황 원</span>이 아까의 내 판단입니다. <b>옮기고 싶은 카드가 있다면 옮기세요 — 점수가 함께 움직입니다.</b> 그대로 두어도 됩니다.</p>
+  <div id="relist" style="margin-top:16px"></div>
   <div class="btnrow"><button class="btn" onclick="go(8)">무엇이 움직였나 보기</button></div>
 </section>
 
@@ -308,6 +337,7 @@ p.lead{color:#C6CEE0;font-size:15px;max-width:62ch}
   <div class="eyebrow">정리</div>
   <h2 id="r2title">무엇이 움직였나</h2>
   <p class="lead" id="r2lead"></p>
+  <div class="scorebox" id="scorebox"></div>
   <div id="difflist" style="margin-top:22px"></div>
   <div class="verdict">
     <div class="k">닫는 질문</div>
@@ -354,7 +384,7 @@ let i=0; const pick=Array(6).fill(null), ag=Array(6).fill(null);
 function go(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   document.getElementById('s'+n).classList.add('on');window.scrollTo({top:0,behavior:'instant'});
   if(n===1)draw(); if(n===2)board(); if(n===3)agency(); if(n===4)result();
-  if(n===6)draw2(); if(n===7)reveal(); if(n===8)result2();}
+  if(n===6)draw2(); if(n===7){reveal();renderScorebar();} if(n===8)result2();}
 
 function draw(){
   const c=CARDS[i];
@@ -426,12 +456,36 @@ const DAYS=[
  {d:"수",tag:"개요 잡기",
   t:"서론–본론–반론–결론 개요를 AI에게 받았다. 반론을 결론 앞으로 옮기는 것만 바꾸고 나머지는 그대로 썼다."},
  {d:"목",tag:"초안 쓰기",
-  t:"본론 두 문단에서 막혀서 AI에게 영어 예시 문단을 받았다. 어휘 몇 개를 자기 수준의 단어로 바꿔 넣었다."},
+  t:"반론을 다루는 두 문단에서 막혀서 AI에게 영어 예시 문단을 받았다. 어휘 몇 개를 자기 수준의 단어로 바꿔 넣었다."},
  {d:"금",tag:"문법 교정",
   t:"완성한 초안 전체를 AI 교정에 돌렸다. 시제와 관사 오류 열두 곳을 고쳤고, 문장의 내용은 바뀌지 않았다."},
  {d:"토",tag:"성찰문",
   t:"제출 전 마지막 항목인 성찰문. AI에게 “이 에세이를 쓰며 배운 점을 영어로 써줘”라고 해서 받은 글을 다듬어 붙였다."}
 ];
+const PTS=[
+ {p:10,dom:"근거·논증 — 문제 설정"},
+ {p:25,dom:"근거·논증 — 근거 선택"},
+ {p:20,dom:"글의 구성"},
+ {p:25,dom:"반론 인식과 재반박"},
+ {p:10,dom:"언어 정확성"},
+ {p:10,dom:"성찰문"}
+];
+function calc(p){return DAYS.reduce((s,c,k)=>s+PTS[k].p*((p[k]??2)/4),0);}
+const rnd=v=>Math.round(v*2)/2;
+function renderScorebar(){
+  const t1=rnd(calc(pick1)), t2=rnd(calc(pick2));
+  const d=rnd(t2-t1);
+  const delta=d===0?'<span class="sb-same">아직 그대로</span>'
+    :`<span class="sb-delta ${d>0?'up':'down'}">${d>0?'▲':'▼'} ${Math.abs(d)}점 ${d>0?'올랐':'내렸'}습니다</span>`;
+  document.getElementById('scorebar').innerHTML=
+   `<div class="sb-k">당신의 판단을 점수로 번역하면 — 민서의 몫</div>
+    <div class="sb-row">
+      <div class="sb-cell"><small>배점표 보기 전 판단</small><b>${t1}<i>/100</i></b></div>
+      <div class="sb-arrow">→</div>
+      <div class="sb-cell now"><small>지금</small><b>${t2}<i>/100</i></b></div>
+      <div class="sb-note">${delta}</div>
+    </div>`;
+}
 const NOTE={
  1:"근거를 고르는 일이 이 과제의 35점입니다. 화요일에 민서가 AI에 맡긴 것은 표 정리가 아니라 — 선택이었습니다.",
  4:"언어 정확성은 10점뿐입니다. 금요일은 생각보다 가벼운 카드였을지 모릅니다. 하지만 닫는 질문을 보세요.",
@@ -471,8 +525,37 @@ function reveal(){
     </div>`;
   }).join('');
 }
-function mark2b(k,p){pick2[k]=p;reveal();}
+function mark2b(k,p){pick2[k]=p;reveal();renderScorebar();}
+function score2(){
+  const rows=DAYS.map((c,k)=>{
+    const ratio=(pick2[k]??2)/4;
+    const mine=PTS[k].p*ratio;
+    return {c,k,pts:PTS[k].p,dom:PTS[k].dom,ratio,mine};
+  });
+  const total=rows.reduce((s,r)=>s+r.mine,0);
+  const tt=Math.round(total*2)/2;
+  const t1=rnd(calc(pick1));
+  const cmp = t1===tt
+    ? `배점표를 보기 전과 후, 당신의 점수 판단은 움직이지 않았습니다.`
+    : `배점표를 보기 전 <b>${t1}점</b> → 보고 나서 <b>${tt}점</b>. 배점표 한 장이 ${Math.abs(rnd(tt-t1))}점을 움직였습니다.`;
+  let msg;
+  if(tt>=95) msg="당신의 기준으로는 100점이 거의 전부 민서의 것입니다. 그렇다면 이 과제에서 AI는 평가를 전혀 건드리지 않았다는 뜻인데 — 정말 그렇습니까?";
+  else if(tt>=70) msg="민서의 손에 남는 점수입니다. 잃은 점수가 어느 요일에서 새어 나갔는지 아래에서 확인해 보세요.";
+  else if(tt>=40) msg="절반 남짓이 민서의 것입니다. 성적표에는 다르게 적히겠지만 — 당신의 판단으로는, 평가가 민서를 본 것은 이만큼입니다.";
+  else msg="당신의 판단대로라면, 이 성적의 대부분은 민서의 것이 아닙니다. 그런데 성적표에는 그렇게 적히지 않습니다. 그 간극이 오늘의 주제입니다.";
+  document.getElementById('scorebox').innerHTML=
+   `<div class="sk">당신의 판단을 점수로 번역하면</div>
+    <div class="stotal">${tt}<small>/ 100</small></div>
+    <div class="sfrom">${cmp}</div>
+    <div class="smsg">${msg}</div>
+    <table class="stable">
+     <tr><th></th><th>평가요소</th><th style="text-align:right">배점</th><th style="text-align:right">민서의 몫</th></tr>
+     ${rows.map(r=>`<tr><td class="sd">${r.c.d}</td><td>${r.dom}</td><td class="sp">${r.pts}</td><td class="sm ${r.ratio<1?'cut':''}">${Math.round(r.mine*2)/2}</td></tr>`).join('')}
+    </table>
+    <div class="scava">이 숫자는 감점 규정이 아닙니다. 당신이 놓은 위치("선을 넘었다"=0% ~ "문제 없다"=100%)를 그대로 배점에 곱한 것 — <b>이 평가가 민서의 능력을 실제로 본 정도</b>에 대한 당신의 판단입니다.</div>`;
+}
 function result2(){
+  score2();
   const moved=DAYS.map((c,k)=>({c,k,a:pick1[k],b:pick2[k]})).filter(x=>x.a!==x.b);
   document.getElementById('r2lead').textContent = moved.length===0
     ? "배점표가 공개됐지만 카드는 하나도 움직이지 않았습니다. 두 가지 중 하나입니다 — 처음부터 과제의 목표를 꿰뚫어 봤거나, 배점이 판단 기준이 아니었거나. 어느 쪽인지가 오늘의 이야깃거리입니다."
